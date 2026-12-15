@@ -3,10 +3,14 @@
 Run: uvicorn app:app  ->  http://localhost:8000  (API docs at /docs)
 """
 import logging
+import os
+import time
+from collections import defaultdict, deque
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
@@ -34,6 +38,35 @@ class Answer(BaseModel):
     cited: list[str]
 
 
+# Public-demo protection: every question costs money, so cap usage.
+# ponytail: in-memory counters, per process; fine for one free-tier instance, use Redis if scaled out.
+PER_MINUTE = int(os.getenv("RATE_PER_MINUTE", "5"))
+DAILY_LIMIT = int(os.getenv("DAILY_LIMIT", "200"))
+_recent = defaultdict(deque)
+_daily = {"day": date.today(), "count": 0}
+
+
+def client_ip(request: Request):
+    fwd = request.headers.get("x-forwarded-for", "")  # App Service proxy: "ip:port, ..."
+    ip = fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "?")
+    return ip.rsplit(":", 1)[0] if ip.count(":") == 1 else ip
+
+
+def check_limits(ip):
+    now = time.monotonic()
+    q = _recent[ip]
+    while q and now - q[0] > 60:
+        q.popleft()
+    if len(q) >= PER_MINUTE:
+        raise HTTPException(429, "Demasiadas preguntas seguidas. Espere un minuto.")
+    if _daily["day"] != date.today():
+        _daily.update(day=date.today(), count=0)
+    if _daily["count"] >= DAILY_LIMIT:
+        raise HTTPException(429, "La demo alcanzó su límite diario de preguntas. Vuelva mañana.")
+    q.append(now)
+    _daily["count"] += 1
+
+
 @lru_cache
 def resources():
     return rag.get_client(), *rag.load()
@@ -45,7 +78,8 @@ def health():
 
 
 @app.post("/ask", response_model=Answer)
-def ask(q: Question):
+def ask(q: Question, request: Request):
+    check_limits(client_ip(request))
     try:
         client, chunks, matrix = resources()
     except FileNotFoundError:

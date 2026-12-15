@@ -107,7 +107,7 @@ def answer(question, client=None, chunks=None, matrix=None):
         return {"answered": False, "answer": REFUSAL, "sources": [], "cited": []}
     context = "\n\n".join(f"[{i}] {c['ref']}\n{c['text']}" for i, (c, _) in enumerate(relevant, 1))
     resp = client.chat.completions.create(
-        model=s["chat"], temperature=0,
+        model=s["chat"], temperature=0, max_tokens=500,
         messages=[{"role": "system", "content": SYSTEM},
                   {"role": "user", "content": f"Fuentes:\n{context}\n\nPregunta: {question}"}])
     text = (resp.choices[0].message.content or "").strip()

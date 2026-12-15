@@ -32,7 +32,7 @@ class FakeClient:
     def _embed(self, input, model):
         return NS(data=[NS(embedding=self._vec(t).tolist()) for t in input])
 
-    def _chat(self, model, messages, temperature):
+    def _chat(self, model, messages, temperature, **kw):
         self.chat_calls += 1
         return NS(choices=[NS(message=NS(content=self.reply))])
 
@@ -126,6 +126,29 @@ def test_api_validation_and_health():
     r = api.post("/ask", json={"question": "¿Puede una trabajadora embarazada laborar en labores subterráneas?"})
     assert r.status_code == 200 and r.json()["answered"], r.text
     assert api.get("/").status_code == 200
+
+
+def test_rate_limits():
+    import app
+    from fastapi import HTTPException
+    app._recent.clear()
+    for _ in range(app.PER_MINUTE):
+        app.check_limits("1.2.3.4")
+    try:
+        app.check_limits("1.2.3.4")
+        raise AssertionError("per-minute limit not enforced")
+    except HTTPException as e:
+        assert e.status_code == 429
+    app.check_limits("5.6.7.8")  # other visitors are unaffected
+    app._daily["count"] = app.DAILY_LIMIT
+    try:
+        app.check_limits("9.9.9.9")
+        raise AssertionError("daily limit not enforced")
+    except HTTPException as e:
+        assert e.status_code == 429
+    app._daily["count"] = 0
+    req = type("R", (), {"headers": {"x-forwarded-for": "181.1.2.3:51234, 10.0.0.1"}, "client": None})()
+    assert app.client_ip(req) == "181.1.2.3"
 
 
 if __name__ == "__main__":
