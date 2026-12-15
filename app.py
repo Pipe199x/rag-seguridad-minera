@@ -12,6 +12,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import rag
@@ -91,6 +92,9 @@ def ask(q: Question, request: Request):
     except Exception:
         log.exception("ask failed")
         raise HTTPException(502, "El servicio de IA no respondió. Intente de nuevo.")
+
+
+app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 
 
 @app.get("/", include_in_schema=False)

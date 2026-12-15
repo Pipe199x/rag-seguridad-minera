@@ -8,7 +8,7 @@ Asistente con IA que responde preguntas sobre el reglamento colombiano de seguri
 
 Escriba cualquier pregunta sobre seguridad minera subterránea. Se ejecuta en Azure App Service (plan gratuito): la primera carga puede tardar hasta un minuto mientras el servidor despierta. Para controlar costos hay un límite de 5 preguntas por minuto por visitante y 200 por día.
 
-> Proyecto de portafolio, sin afiliación con ninguna empresa ni entidad. No constituye asesoría legal.
+> Proyecto de portafolio preparado para la vacante de Ingeniero de IA de Mineros S.A. No oficial ni afiliado a Mineros S.A. ni a ninguna entidad; el logo se usa solo como referencia de la vacante. No constituye asesoría legal.
 
 ![Respuesta real con cita al Art. 5 del Decreto 1886 de 2015](docs/demo.png)
 

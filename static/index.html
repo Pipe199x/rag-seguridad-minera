@@ -8,69 +8,82 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0B1F17;--panel:#1C3A2E;--panel2:#102A1F;--lime:#A7E271;--green:#1F9D55;--orange:#F26A21;--mint:#E3F1E8;--muted:#9DBFAE;--dim:#6F9583}
+:root{--bg:#0B1F17;--panel:#1C3A2E;--panel2:#102A1F;--card:#163126;--lime:#A7E271;--green:#1F9D55;--green-d:#178547;--orange:#F26A21;--mint:#E3F1E8;--muted:#9DBFAE;--dim:#6F9583;--line:#2C5242}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--mint);font-family:'Nunito Sans',system-ui,sans-serif}
-.page{position:relative;min-height:100vh;overflow:hidden;padding:56px 16px;background-image:linear-gradient(rgba(167,226,113,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(167,226,113,.06) 1px,transparent 1px);background-size:48px 48px}
-.spot{position:absolute;top:-260px;left:50%;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(167,226,113,.30),rgba(31,157,85,.14) 55%,transparent 75%);pointer-events:none}
-.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,var(--bg) 85%);pointer-events:none}
+.page{position:relative;min-height:100vh;overflow:hidden;padding:24px 16px 56px;background-image:linear-gradient(rgba(167,226,113,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(167,226,113,.05) 1px,transparent 1px);background-size:48px 48px}
+/* Aceternity-style spotlight: one soft glow */
+.spot{position:absolute;top:-300px;left:50%;width:1000px;height:640px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(167,226,113,.18),transparent 72%);pointer-events:none;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.6}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes meteor{0%{transform:rotate(215deg) translateX(0);opacity:1}70%{opacity:1}100%{transform:rotate(215deg) translateX(-700px);opacity:0}}
-@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
-.meteor{position:absolute;width:2px;height:2px;border-radius:999px;background:#D4F5B5;animation:meteor linear infinite}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.meteor{position:absolute;width:3px;height:3px;border-radius:999px;background:var(--lime);animation:meteor linear infinite}
 .meteor::after{content:"";position:absolute;top:50%;width:80px;height:1px;transform:translateY(-50%);background:linear-gradient(90deg,var(--lime),transparent)}
-.wrap{position:relative;max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
-.hero{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.wrap{position:relative;max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);animation:rise .6s ease-out both}
+.topbar img{height:36px;width:auto;display:block}
+.topbar .sep{width:1px;align-self:stretch;background:var(--line)}
+.topbar p{margin:0;font-size:13px;color:var(--muted)}
+.hero{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;animation:rise .7s .1s ease-out both}
 .bar{width:52px;height:6px;border-radius:3px;background:var(--orange)}
-.pill{padding:6px 14px;border-radius:999px;border:1px solid rgba(167,226,113,.25);background:rgba(167,226,113,.06);font-size:12px;font-weight:700;letter-spacing:.04em;background-image:linear-gradient(110deg,#7FB89A 35%,#EAF7E1 50%,#7FB89A 65%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3s linear infinite}
-h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.05;font-weight:900;letter-spacing:-.02em;background:linear-gradient(180deg,#EAF7E1,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tag{padding:5px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--lime);font:700 12px 'Nunito Sans',sans-serif;letter-spacing:.03em}
+h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.05;font-weight:900;letter-spacing:-.02em;color:#EAF7E1}
+h1 span{color:var(--lime)}
 .lead{margin:0;max-width:640px;font-size:17px;line-height:1.6;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.chip{padding:9px 16px;border-radius:999px;border:1px solid rgba(167,226,113,.22);background:rgba(28,58,46,.6);color:#CDE9C0;font:700 13px 'Nunito Sans',sans-serif;cursor:pointer}
-.chip:hover,.chip:focus-visible{border-color:var(--lime);color:#D4F5B5;box-shadow:0 0 24px rgba(167,226,113,.28);outline:none}
-.border{position:relative;overflow:hidden;border-radius:18px;padding:1px;max-width:860px;width:100%;margin:0 auto}
-.border::before{content:"";position:absolute;inset:-150%;background:conic-gradient(from 0deg,transparent 0 68%,var(--green) 78%,var(--lime) 88%,var(--orange) 95%,transparent 100%);animation:spin 6s linear infinite}
-form{position:relative;display:flex;flex-wrap:wrap;gap:10px;padding:10px;border-radius:17px;background:var(--panel2)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;animation:rise .7s .2s ease-out both}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:#CDE9C0;font:700 13px 'Nunito Sans',sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.chip:hover,.chip:focus-visible{background:var(--green);border-color:var(--green);color:#fff;transform:translateY(-2px);outline:none}
+/* Aceternity-style moving border: one solid lime arc */
+.border{position:relative;overflow:hidden;border-radius:18px;padding:2px;max-width:860px;width:100%;margin:0 auto;animation:rise .7s .3s ease-out both}
+.border::before{content:"";position:absolute;inset:-150%;background:conic-gradient(from 0deg,transparent 0 80%,var(--lime) 88%,transparent 96%);animation:spin 5s linear infinite}
+form{position:relative;display:flex;flex-wrap:wrap;gap:10px;padding:10px;border-radius:16px;background:var(--panel2)}
 input{flex:999 1 380px;min-width:0;padding:12px 14px;border:0;border-radius:10px;background:transparent;color:#F2FAEC;font:16px 'Nunito Sans',sans-serif}
-input:focus-visible{outline:2px solid rgba(167,226,113,.5)}
-button.ask{flex:1 1 120px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--lime));color:var(--bg);font:800 16px 'Nunito Sans',sans-serif;cursor:pointer;box-shadow:0 0 32px rgba(167,226,113,.35)}
+input:focus-visible{outline:2px solid var(--lime)}
+button.ask{flex:1 1 120px;padding:12px 20px;border:0;border-radius:12px;background:var(--green);color:#fff;font:800 16px 'Nunito Sans',sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+button.ask:hover{background:var(--green-d);transform:translateY(-1px)}
 button.ask:disabled{opacity:.6;cursor:wait}
 .grid{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
-.card{flex:999 1 560px;min-width:0;padding:28px;border-radius:18px;border:1px solid rgba(167,226,113,.18);background:linear-gradient(180deg,rgba(28,58,46,.92),rgba(16,42,31,.92));box-shadow:0 30px 80px -30px rgba(167,226,113,.28);display:flex;flex-direction:column;gap:18px}
+.card{flex:999 1 560px;min-width:0;padding:28px;border-radius:18px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:18px;animation:rise .5s ease-out both}
 .side{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px}
-.label{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.label{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.badge{font:12px 'JetBrains Mono',monospace;padding:4px 10px;border-radius:999px}
-.badge.ok{background:rgba(167,226,113,.12);color:#D4F5B5;border:1px solid rgba(167,226,113,.4)}
-.badge.no{background:rgba(242,106,33,.12);color:#F7B48C;border:1px solid rgba(242,106,33,.45)}
+.badge{font:700 12px 'JetBrains Mono',monospace;padding:4px 10px;border-radius:999px}
+.badge.ok{background:var(--green);color:#fff}
+.badge.no{background:var(--orange);color:#fff}
 #answer{margin:0;font-size:17px;line-height:1.7;white-space:pre-line}
 #answer span{opacity:0;filter:blur(6px);transition:opacity .35s,filter .35s}
 #answer span.on{opacity:1;filter:blur(0)}
 #answer .cite{font:12px 'JetBrains Mono',monospace;color:var(--lime)}
-.note{margin:0;padding-top:14px;border-top:1px solid rgba(167,226,113,.14);font-size:12px;color:var(--dim)}
-.src{position:relative;overflow:hidden;padding:16px;border-radius:14px;border:1px solid rgba(167,226,113,.16);background:rgba(28,58,46,.78);display:flex;flex-direction:column;gap:8px}
+.note{margin:0;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+.src{padding:14px 16px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--lime);background:var(--card);display:flex;flex-direction:column;gap:8px;opacity:0;animation:rise .45s ease-out forwards}
 .src .top{display:flex;justify-content:space-between;gap:8px;font:12px 'JetBrains Mono',monospace}
-.src .ref{color:var(--lime)}.src .sc{color:#7FA894}
-.src .track{height:3px;border-radius:2px;background:rgba(167,226,113,.12)}
-.src .fill{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--green),var(--lime))}
+.src .ref{color:var(--lime)}.src .sc{color:var(--muted)}
+.src .track{height:4px;border-radius:2px;background:var(--line)}
+.src .fill{height:4px;border-radius:2px;background:var(--lime);width:0;transition:width .8s ease-out}
 .src p{margin:0;font-size:13px;line-height:1.55;color:#B9D6C6}
-.empty{padding:18px;border-radius:14px;border:1px dashed rgba(242,106,33,.5);font-size:14px;color:#F7B48C}
+.empty{padding:18px;border-radius:12px;border:1px solid var(--orange);background:var(--panel);font-size:14px;color:#F7B48C}
 .hidden{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){.meteor,.border::before,.pill{animation:none}#answer span{transition:none}}
 </style>
 </head>
 <body>
 <main class="page">
-<div class="spot"></div><div class="vignette"></div>
+<div class="spot"></div>
 <div id="meteors" aria-hidden="true"></div>
 <div class="wrap">
-<header class="hero">
-<div class="bar"></div>
-<span class="pill">Azure OpenAI · RAG · OCR · citas verificables</span>
-<h1>Seguridad minera,<br>respondida con la norma.</h1>
-<p class="lead">Pregunte en español y obtenga la respuesta citada del Decreto 1886 de 2015 y el Decreto 944 de 2022. Si la norma no lo cubre, el asistente lo dice.</p>
+<header class="topbar">
+<img src="/static/mineros-logo.svg" alt="Logo de Mineros S.A.">
+<span class="sep" aria-hidden="true"></span>
+<p>Proyecto de portafolio preparado para la vacante de Ingeniero de IA. No oficial ni afiliado a Mineros S.A.</p>
 </header>
+<section class="hero">
+<div class="bar"></div>
+<div class="tags"><span class="tag">Azure OpenAI</span><span class="tag">RAG</span><span class="tag">OCR</span><span class="tag">Citas verificables</span></div>
+<h1>Seguridad minera,<br><span>respondida con la norma.</span></h1>
+<p class="lead">Pregunte en español y obtenga la respuesta citada del Decreto 1886 de 2015 y el Decreto 944 de 2022. Si la norma no lo cubre, el asistente lo dice.</p>
+</section>
 <div class="chips" id="chips"></div>
 <div class="border">
 <form id="form">
@@ -80,7 +93,7 @@ button.ask:disabled{opacity:.6;cursor:wait}
 </form>
 </div>
 <section class="grid hidden" id="result" aria-live="polite">
-<article class="card">
+<article class="card" id="card">
 <div class="head"><span class="label">Respuesta</span><span class="badge" id="badge"></span></div>
 <p id="answer"></p>
 <p class="note">Generado solo con los artículos recuperados. No constituye asesoría legal; verifique la norma vigente.</p>
@@ -113,6 +126,10 @@ SAMPLES.forEach((s) => {
   $("chips").appendChild(b);
 });
 
+function replay(node) {  // restart the entrance animation on each new answer
+  node.style.animation = "none"; void node.offsetWidth; node.style.animation = "";
+}
+
 // Model output is inserted as text nodes only (never innerHTML).
 function renderAnswer(text) {
   const box = $("answer");
@@ -134,16 +151,22 @@ function renderSources(sources) {
   const box = $("sources");
   box.replaceChildren();
   if (!sources.length) { box.appendChild(el("div", "empty", "Ningún artículo superó el umbral de similitud. Sin fuente, no hay respuesta.")); return; }
-  for (const s of sources) {
+  sources.forEach((s, i) => {
     const card = el("div", "src");
+    card.style.animationDelay = (i * 0.12) + "s";
     const top = el("div", "top");
     top.append(el("span", "ref", s.ref), el("span", "sc", "sim " + s.score.toFixed(2).replace(".", ",")));
     const track = el("div", "track"); const fill = el("div", "fill");
-    fill.style.width = Math.max(4, Math.min(100, s.score * 100)) + "%";
     track.appendChild(fill);
     card.append(top, track, el("p", null, s.snippet));
     box.appendChild(card);
-  }
+    setTimeout(() => { fill.style.width = Math.max(4, Math.min(100, s.score * 100)) + "%"; }, 150 + i * 120);
+  });
+}
+
+function showBadge(ok, text) {
+  $("badge").className = "badge " + (ok ? "ok" : "no");
+  $("badge").textContent = text;
 }
 
 async function ask(question) {
@@ -153,19 +176,18 @@ async function ask(question) {
     const r = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
     const data = await r.json();
     $("result").classList.remove("hidden");
+    replay($("card"));
     if (!r.ok) {
       const msg = typeof data.detail === "string" ? data.detail : "La pregunta debe tener entre 3 y 500 caracteres.";
-      $("badge").className = "badge no"; $("badge").textContent = "Error";
-      renderAnswer(msg); renderSources([]); return;
+      showBadge(false, "Error"); renderAnswer(msg); renderSources([]); return;
     }
-    $("badge").className = "badge " + (data.answered ? "ok" : "no");
-    $("badge").textContent = data.answered ? `Respondida · ${data.cited.length} cita${data.cited.length === 1 ? "" : "s"}` : "Sin fuente";
+    const n = data.cited.length;
+    showBadge(data.answered, data.answered ? `Respondida, ${n} cita${n === 1 ? "" : "s"}` : "Sin fuente");
     renderAnswer(data.answer);
     renderSources(data.sources);
   } catch {
     $("result").classList.remove("hidden");
-    $("badge").className = "badge no"; $("badge").textContent = "Error";
-    renderAnswer("No se pudo contactar el servicio."); renderSources([]);
+    showBadge(false, "Error"); renderAnswer("No se pudo contactar el servicio."); renderSources([]);
   } finally {
     btn.disabled = false; btn.textContent = "Preguntar";
   }

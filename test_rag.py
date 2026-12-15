@@ -126,6 +126,8 @@ def test_api_validation_and_health():
     r = api.post("/ask", json={"question": "¿Puede una trabajadora embarazada laborar en labores subterráneas?"})
     assert r.status_code == 200 and r.json()["answered"], r.text
     assert api.get("/").status_code == 200
+    assert api.get("/static/mineros-logo.svg").status_code == 200
+    assert "·" not in api.get("/").text  # no middle dots in the page
 
 
 def test_rate_limits():
