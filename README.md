@@ -4,6 +4,10 @@ Asistente con IA que responde preguntas sobre el reglamento colombiano de seguri
 
 `Python 3.13` · `Azure OpenAI` · `RAG` · `OCR` · `FastAPI` · `Docker` · `pandas`
 
+### ▶ Demo en vivo: **https://rag-seguridad-minera-f8cvf0b9gpcegteb.westus3-01.azurewebsites.net**
+
+Escriba cualquier pregunta sobre seguridad minera subterránea. Se ejecuta en Azure App Service (plan gratuito): la primera carga puede tardar hasta un minuto mientras el servidor despierta. Para controlar costos hay un límite de 5 preguntas por minuto por visitante y 200 por día.
+
 > Proyecto de portafolio, sin afiliación con ninguna empresa ni entidad. No constituye asesoría legal.
 
 ![Respuesta real con cita al Art. 5 del Decreto 1886 de 2015](docs/demo.png)
