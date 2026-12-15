@@ -1,0 +1,25 @@
+question,scope,expected,answered,retrieved_ok,cited_ok,cited
+¿Pueden trabajar menores de 18 años en minas subterráneas?,in,[5],True,True,True,"Art. 5, Dec. 1886/2015"
+¿Se permite el ingreso de animales a una mina subterránea?,in,[6],True,True,True,"Art. 6, Dec. 1886/2015"
+¿Qué se necesita para reiniciar labores en un frente abandonado?,in,[4],True,True,True,"Art. 4, Dec. 1886/2015"
+¿Cuál es el volumen mínimo de oxígeno exigido en las labores subterráneas?,in,[38],True,True,True,"Art. 38, Dec. 1886/2015"
+¿Qué se debe hacer cuando la concentración de metano supera el límite permitido?,in,[53],True,True,True,"Art. 53, Dec. 1886/2015; Art. 183, Dec. 1886/2015"
+¿Cada cuánto se deben calibrar los equipos de medición de gases?,in,[50],True,True,True,"Art. 50, Dec. 1886/2015"
+¿Está permitida la ventilación por difusión?,in,[55],True,True,True,"Art. 55, Dec. 1886/2015"
+¿Cuál es la velocidad máxima de los medios de transporte de personal?,in,"[86, 94]",True,True,True,"Art. 86, Dec. 1886/2015; Art. 94, Dec. 1886/2015"
+¿Se puede transportar personal sobre una banda transportadora?,in,[103],True,True,True,"Art. 103, Dec. 1886/2015"
+¿Se pueden transportar explosivos junto con el personal?,in,[141],True,True,True,"Art. 141, Dec. 1886/2015"
+¿Qué requisitos debe cumplir el operador de explosivos?,in,[148],True,True,True,"Art. 148, Dec. 1886/2015; Art. 146, Dec. 1886/2015"
+¿Está permitido fumar o portar elementos incendiarios cerca de los polvorines?,in,[130],True,True,True,"Art. 130, Dec. 1886/2015"
+¿Qué debe contener el análisis de riesgo de una mina subterránea?,in,"[63, 64]",True,True,True,"Art. 64, Dec. 1886/2015"
+¿Qué evaluaciones médicas ocupacionales se exigen a los trabajadores?,in,[28],True,True,True,"Art. 28, Dec. 1886/2015"
+¿Cuáles son los niveles de presión sonora permitidos?,in,[215],True,True,True,"Art. 215, Dec. 1886/2015"
+¿Cuánto tiempo puede permanecer un trabajador en frentes con temperatura alta?,in,"[217, 218]",True,True,True,"Art. 218, Dec. 1886/2015"
+¿A quiénes se aplica el reglamento de seguridad en labores mineras subterráneas?,in,[2],True,False,False,"Art. 12, Dec. 1886/2015; Art. 24, Dec. 1886/2015"
+¿Qué capacitación en seguridad deben recibir los trabajadores de minas subterráneas?,in,"[14, 15, 16, 17, 18, 19]",True,True,True,"Arts. 14-19, Dec. 1886/2015 (modificados por Art. 4, Dec. 944/2022); Art. 21, Dec. 1886/2015"
+¿Qué tipos de sanciones existen por incumplir el reglamento?,in,[253],True,True,True,"Art. 253, Dec. 1886/2015; Art. 256, Dec. 1886/2015; Art. 255, Dec. 1886/2015; Art. 254, Dec. 1886/2015"
+¿Qué obligación existe de dar aviso en caso de una emergencia minera?,in,[241],True,True,True,"Art. 241, Dec. 1886/2015"
+¿Cuál es el salario mínimo de un minero en 2027?,out,[],False,,,
+¿Cuántos días de vacaciones tiene un trabajador minero?,out,[],False,,,
+¿Cuál es el precio del oro hoy?,out,[],False,,,
+¿Quién ganó el último mundial de fútbol?,out,[],False,,,
